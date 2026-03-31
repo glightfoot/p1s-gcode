@@ -1,0 +1,1 @@
+Copied from https://github.com/CaosMaker96/Bambulab-P1S-Ultimate-Start-and-End-gCode v2.7 and adding the preheat pause
