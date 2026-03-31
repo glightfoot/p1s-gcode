@@ -36,12 +36,14 @@ M190 S[bed_temperature_initial_layer_single] ;wait for bed temp
 {endif}
 M106 P2 S100 ; turn on big fan ,to cool down toolhead
 
-;=============preheat chamber (High Temp)=================
+;=============heat soak chamber (High Temp)=================
 {if bed_temperature_initial_layer_single > 90}
 G28 ; Home all axes
 G0 Z40 ; Raise Z axis to 40mm
-M106 P2 S178 ; Turn on chamber fan at a specific speed to circulate air
+M106 P3 S0 ; Turn OFF chamber fan
+M106 P2 S178 ; Turn ON aux fan at a specific speed to circulate air
 G4 S1000 ; Dwell for 1000 seconds (approx 16.5 mins) to allow everything to stabilize
+M106 P2 S0 ; Turn OFF aux fan
 {endif}
 
 ;===== prepare print temperature and material ==========
